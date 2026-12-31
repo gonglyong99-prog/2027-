@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 고생한 당신이 눌러야 할 행운 버튼 🍀</title>
+  <!-- Open Graph (카톡 링크 미리보기용) -->
+  <meta property="og:title" content="🍀 2026 고생한 당신이 눌러야 할 행운 버튼" />
+  <meta property="og:description" content="터치해서 2027년 새해 응원과 행운 선물을 받아보세요! ☀️" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffedd5 45%, #fef9c3 100%);
+    }
+    .cute-font { font-family: 'Jua', sans-serif; }
+    .float-slow {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-2deg); }
+      50% { transform: translateY(-10px) scale(1.06) rotate(2deg); }
+    }
+    .btn-bounce {
+      animation: btnBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes btnBounce {
+      0%, 100% { transform: scale(1); box-shadow: 0 12px 28px rgba(244, 63, 94, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 18px 36px rgba(249, 115, 22, 0.5); }
+    }
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: twinkle var(--dur, 2.2s) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .fade-out {
+      opacity: 0; pointer-events: none; transition: opacity 0.55s ease;
+    }
+  </style>
+</head>
+<body class="relative flex items-center justify-center">
+
+  <!-- 1단계: 귀엽고 따뜻한 포장지 화면 -->
+  <div id="coverScreen" class="fixed inset-0 z-20 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+    <div id="sparkles" class="absolute inset-0 pointer-events-none"></div>
+
+    <!-- 상단 귀여운 리본 배지 -->
+    <div class="relative z-10 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/85 border-2 border-rose-200 shadow-sm mb-6">
+      <span class="text-sm font-black text-rose-500">☀️ 2026 → 2027</span>
+      <span class="w-1 h-1 rounded-full bg-rose-300"></span>
+      <span class="text-sm font-bold text-amber-600">새해 응원 카드</span>
+    </div>
+
+    <!-- 귀여운 아이콘 -->
+    <div id="giftIcon" class="relative z-10 text-8xl mb-5 float-slow cursor-pointer select-none drop-shadow-md">
+      🍀
+    </div>
+
+    <!-- 메인 문구 -->
+    <h1 class="relative z-10 cute-font text-3xl sm:text-4xl text-rose-600 leading-snug mb-3 drop-shadow-sm">
+      2026년 고생한 당신이<br />눌러야 할 행운 버튼!
+    </h1>
+    <p class="relative z-10 text-sm sm:text-base text-amber-800/80 font-bold mb-8">
+      소리를 켜고 아래 버튼을 콕 눌러주세요 ✨
+    </p>
+
+    <!-- 행운 버튼 -->
+    <button id="openBtn" class="relative z-10 cute-font px-10 py-4 rounded-full bg-gradient-to-r from-rose-400 via-orange-400 to-amber-400 text-white text-2xl tracking-wide btn-bounce border-4 border-white cursor-pointer active:scale-95 transition">
+      💖 행운 버튼 누르기!
+    </button>
+
+    <p class="relative z-10 mt-9 text-xs font-bold text-rose-400/90 tracking-widest">
+      2027 새해 힘차게 출발하세요!
+    </p>
+  </div>
+
+  <!-- 2단계: 영상 재생 화면 -->
+  <div id="videoScreen" class="hidden fixed inset-0 z-10 bg-black flex items-center justify-center">
+    <video
+      id="giftVideo"
+      src="newyear.mp4"
+      class="w-full h-full object-contain sm:object-cover max-w-[540px]"
+      playsinline
+      webkit-playsinline
+      controls
+      preload="auto"
+    ></video>
+
+    <button id="replayBtn" class="hidden fixed bottom-10 left-1/2 -translate-x-1/2 z-30 cute-font px-7 py-3 rounded-full bg-white/90 border-2 border-amber-300 text-rose-500 text-lg shadow-xl active:scale-95 transition cursor-pointer">
+      🔄 다시 보기
+    </button>
+  </div>
+
+  <script>
+    // 배경 반짝이(이모지) 생성
+    const sparkles = document.getElementById('sparkles');
+    const icons = ['✨', '🌸', '🍀', '⭐', '💛'];
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle text-xl sm:text-2xl';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = `${Math.random() * 94 + 3}%`;
+      el.style.top = `${Math.random() * 90 + 5}%`;
+      el.style.setProperty('--dur', `${1.8 + Math.random() * 2.2}s`);
+      el.style.animationDelay = `${Math.random() * 2}s`;
+      sparkles.appendChild(el);
+    }
+
+    const coverScreen = document.getElementById('coverScreen');
+    const videoScreen = document.getElementById('videoScreen');
+    const giftVideo = document.getElementById('giftVideo');
+    const openBtn = document.getElementById('openBtn');
+    const giftIcon = document.getElementById('giftIcon');
+    const replayBtn = document.getElementById('replayBtn');
+
+    function openGift() {
+      videoScreen.classList.remove('hidden');
+      coverScreen.classList.add('fade-out');
+
+      giftVideo.muted = false;
+      giftVideo.currentTime = 0;
+      const playPromise = giftVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => console.log('재생 오류:', err));
+      }
+
+      setTimeout(() => coverScreen.classList.add('hidden'), 600);
+    }
+
+    openBtn.addEventListener('click', openGift);
+    giftIcon.addEventListener('click', openGift);
+
+    giftVideo.addEventListener('ended', () => {
+      replayBtn.classList.remove('hidden');
+    });
+
+    replayBtn.addEventListener('click', () => {
+      replayBtn.classList.add('hidden');
+      giftVideo.currentTime = 0;
+      giftVideo.play();
+    });
+  </script>
+</body>
+</html>
